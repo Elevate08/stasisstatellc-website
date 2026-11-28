@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stasis State — Play developer header</title>
+  <!-- Brand: Tech Data Dots · Arctic Current
+       Petrol #087C8F · Deep fjord #123742 · Ice #73DFE9
+       Neutrals #FAFAF7 · #20272B · #505963
+       Render: chromium --headless --hide-scrollbars --force-device-scale-factor=1
+               --window-size=4096,2304 --screenshot=header-image.png file://.../header.html
+       Raw render is ~2 MB; reduce for Play (1 MB limit), e.g.
+         magick raw.png -dither None -colors 256 PNG8:q.png && magick q.png PNG24:t.png
+         optipng -o2 -nc -out header-image.png t.png   (~0.7 MB, visually identical) -->
+  <style>
+    @font-face {
+      font-family: "Brand Sans";
+      src: url("file:///usr/share/fonts/noto/NotoSans-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Brand Mono";
+      src: url("file:///usr/share/fonts/liberation/LiberationMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    :root {
+      --petrol: #087C8F;
+      --fjord: #123742;
+      --fjord-deep: #0E2A33;
+      --ice: #73DFE9;
+      --paper: #FAFAF7;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 4096px;
+      height: 2304px;
+      overflow: hidden;
+      background: var(--fjord);
+      color: var(--paper);
+    }
+    /* Faint dot-matrix field, fading out behind the centered content. */
+    .field {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 1500px 1000px at 50% 50%, var(--fjord) 35%, rgba(18,55,66,0) 100%),
+        radial-gradient(circle, rgba(8,124,143,0.42) 7px, rgba(8,124,143,0) 8px) 0 0 / 72px 72px,
+        radial-gradient(ellipse 2600px 1700px at 50% 50%, var(--fjord) 0%, var(--fjord-deep) 100%);
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 180px;
+    }
+    .mark { width: 684px; height: 902px; flex: none; display: block; }
+    .mark .ghost { fill: var(--petrol); fill-opacity: 0.35; }
+    .mark .ink { fill: var(--ice); }
+    .copy { flex: none; }
+    .name {
+      font-family: "Brand Sans", "Noto Sans", sans-serif;
+      font-size: 360px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--paper);
+    }
+    .dots {
+      display: flex;
+      gap: 30px;
+      margin: 82px 0 76px 10px;
+    }
+    .dots span {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--ice);
+    }
+    .dots span:nth-child(n+4) { background: var(--petrol); }
+    .tag {
+      font-family: "Brand Mono", "Liberation Mono", monospace;
+      font-size: 108px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ice);
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="field"></div>
+  <div class="stage">
+    <svg class="mark" viewBox="118 74 276 364" aria-hidden="true">
+      <g class="ghost">
+        <circle cx="132" cy="88.5" r="7"/>
+        <circle cx="163" cy="88.5" r="7"/>
+        <circle cx="349" cy="88.5" r="7"/>
+        <circle cx="380" cy="88.5" r="7"/>
+        <circle cx="132" cy="122.0" r="7"/>
+        <circle cx="380" cy="122.0" r="7"/>
+        <circle cx="225" cy="155.5" r="7"/>
+        <circle cx="256" cy="155.5" r="7"/>
+        <circle cx="287" cy="155.5" r="7"/>
+        <circle cx="225" cy="189.0" r="7"/>
+        <circle cx="256" cy="189.0" r="7"/>
+        <circle cx="287" cy="189.0" r="7"/>
+        <circle cx="318" cy="189.0" r="7"/>
+        <circle cx="349" cy="189.0" r="7"/>
+        <circle cx="380" cy="189.0" r="7"/>
+        <circle cx="132" cy="222.5" r="7"/>
+        <circle cx="287" cy="222.5" r="7"/>
+        <circle cx="318" cy="222.5" r="7"/>
+        <circle cx="349" cy="222.5" r="7"/>
+        <circle cx="380" cy="222.5" r="7"/>
+        <circle cx="132" cy="256.0" r="7"/>
+        <circle cx="163" cy="256.0" r="7"/>
+        <circle cx="349" cy="256.0" r="7"/>
+        <circle cx="380" cy="256.0" r="7"/>
+        <circle cx="132" cy="289.5" r="7"/>
+        <circle cx="163" cy="289.5" r="7"/>
+        <circle cx="194" cy="289.5" r="7"/>
+        <circle cx="225" cy="289.5" r="7"/>
+        <circle cx="380" cy="289.5" r="7"/>
+        <circle cx="132" cy="323.0" r="7"/>
+        <circle cx="163" cy="323.0" r="7"/>
+        <circle cx="194" cy="323.0" r="7"/>
+        <circle cx="225" cy="323.0" r="7"/>
+        <circle cx="256" cy="323.0" r="7"/>
+        <circle cx="287" cy="323.0" r="7"/>
+        <circle cx="225" cy="356.5" r="7"/>
+        <circle cx="256" cy="356.5" r="7"/>
+        <circle cx="287" cy="356.5" r="7"/>
+        <circle cx="132" cy="390.0" r="7"/>
+        <circle cx="380" cy="390.0" r="7"/>
+        <circle cx="132" cy="423.5" r="7"/>
+        <circle cx="163" cy="423.5" r="7"/>
+        <circle cx="349" cy="423.5" r="7"/>
+        <circle cx="380" cy="423.5" r="7"/>
+      </g>
+      <g class="ink">
+        <circle cx="194" cy="88.5" r="11.2"/>
+        <circle cx="225" cy="88.5" r="11.2"/>
+        <circle cx="256" cy="88.5" r="11.2"/>
+        <circle cx="287" cy="88.5" r="11.2"/>
+        <circle cx="318" cy="88.5" r="11.2"/>
+        <circle cx="163" cy="122" r="11.2"/>
+        <circle cx="194" cy="122" r="11.2"/>
+        <circle cx="225" cy="122" r="11.2"/>
+        <circle cx="256" cy="122" r="11.2"/>
+        <circle cx="287" cy="122" r="11.2"/>
+        <circle cx="318" cy="122" r="11.2"/>
+        <circle cx="349" cy="122" r="11.2"/>
+        <circle cx="132" cy="155.5" r="11.2"/>
+        <circle cx="163" cy="155.5" r="11.2"/>
+        <circle cx="194" cy="155.5" r="11.2"/>
+        <circle cx="318" cy="155.5" r="11.2"/>
+        <circle cx="349" cy="155.5" r="11.2"/>
+        <circle cx="380" cy="155.5" r="11.2"/>
+        <circle cx="132" cy="189" r="11.2"/>
+        <circle cx="163" cy="189" r="11.2"/>
+        <circle cx="194" cy="189" r="11.2"/>
+        <circle cx="163" cy="222.5" r="11.2"/>
+        <circle cx="194" cy="222.5" r="11.2"/>
+        <circle cx="225" cy="222.5" r="11.2"/>
+        <circle cx="256" cy="222.5" r="11.2"/>
+        <circle cx="194" cy="256" r="11.2"/>
+        <circle cx="225" cy="256" r="11.2"/>
+        <circle cx="256" cy="256" r="11.2"/>
+        <circle cx="287" cy="256" r="11.2"/>
+        <circle cx="318" cy="256" r="11.2"/>
+        <circle cx="256" cy="289.5" r="11.2"/>
+        <circle cx="287" cy="289.5" r="11.2"/>
+        <circle cx="318" cy="289.5" r="11.2"/>
+        <circle cx="349" cy="289.5" r="11.2"/>
+        <circle cx="318" cy="323" r="11.2"/>
+        <circle cx="349" cy="323" r="11.2"/>
+        <circle cx="380" cy="323" r="11.2"/>
+        <circle cx="132" cy="356.5" r="11.2"/>
+        <circle cx="163" cy="356.5" r="11.2"/>
+        <circle cx="194" cy="356.5" r="11.2"/>
+        <circle cx="318" cy="356.5" r="11.2"/>
+        <circle cx="349" cy="356.5" r="11.2"/>
+        <circle cx="380" cy="356.5" r="11.2"/>
+        <circle cx="163" cy="390" r="11.2"/>
+        <circle cx="194" cy="390" r="11.2"/>
+        <circle cx="225" cy="390" r="11.2"/>
+        <circle cx="256" cy="390" r="11.2"/>
+        <circle cx="287" cy="390" r="11.2"/>
+        <circle cx="318" cy="390" r="11.2"/>
+        <circle cx="349" cy="390" r="11.2"/>
+        <circle cx="194" cy="423.5" r="11.2"/>
+        <circle cx="225" cy="423.5" r="11.2"/>
+        <circle cx="256" cy="423.5" r="11.2"/>
+        <circle cx="287" cy="423.5" r="11.2"/>
+        <circle cx="318" cy="423.5" r="11.2"/>
+      </g>
+    </svg>
+    <div class="copy">
+      <div class="name">Stasis<br>State</div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="tag">Useful tools.<br>Immersive worlds.</div>
+    </div>
+  </div>
+</body>
+</html>

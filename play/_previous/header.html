@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stasis State — Play developer header</title>
+  <style>
+    @font-face {
+      font-family: "Brand Mono";
+      src: url("file:///usr/share/fonts/liberation/LiberationMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Brand Mono";
+      src: url("file:///usr/share/fonts/liberation/LiberationMono-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 4096px;
+      height: 2304px;
+      overflow: hidden;
+      background: #f2f0df;
+      color: #202b3c;
+      font-family: "Brand Mono", "Liberation Mono", monospace;
+    }
+    .stage {
+      width: 4096px;
+      height: 2304px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 160px;
+    }
+    .copy { width: 1960px; flex: none; }
+    .name {
+      font-size: 420px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .rule {
+      width: 248px;
+      height: 22px;
+      background: #3556ba;
+      margin: 52px 0 44px;
+    }
+    .tag {
+      font-size: 132px;
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .diagram { width: 1280px; height: 1101px; flex: none; display: block; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="copy">
+      <div class="name">Stasis<br>State</div>
+      <div class="rule"></div>
+      <div class="tag">Ideas into apps.<br>One state at a time.</div>
+    </div>
+    <svg class="diagram" viewBox="0 0 500 430" fill="none" aria-hidden="true">
+      <path d="M120 120h260v180H120" stroke="#202b3c" stroke-width="10"/>
+      <rect x="30" y="70" width="180" height="100" rx="8" fill="#f2f0df" stroke="#202b3c" stroke-width="10"/>
+      <rect x="290" y="250" width="180" height="100" rx="8" fill="#3556ba" stroke="#202b3c" stroke-width="10"/>
+      <circle cx="380" cy="120" r="18" fill="#3556ba"/>
+      <circle cx="120" cy="300" r="18" fill="#202b3c"/>
+      <text x="120" y="132" text-anchor="middle" fill="#202b3c" font-family="Brand Mono, Liberation Mono, monospace" font-size="26" font-weight="700">01 / IDEA</text>
+      <text x="380" y="312" text-anchor="middle" fill="#ffffff" font-family="Brand Mono, Liberation Mono, monospace" font-size="26" font-weight="700">02 / APP</text>
+    </svg>
+  </div>
+</body>
+</html>
