@@ -62,6 +62,9 @@ if (-not $Adb -and $PSScriptRoot) {
 if (-not $Adb) { Stop-Setup "adb not found. See 'Get adb' at https://stasisstate.com/slatetv-setup.html" }
 if ($Apk -and -not (Test-Path $Apk -PathType Leaf)) { Stop-Setup "APK file not found: $Apk" }
 
+# Start the server first: its "daemon starting" notice would otherwise mix into replies.
+$null = & $Adb start-server 2>&1
+
 function Invoke-Adb {
     $out = & $Adb @args 2>&1 | ForEach-Object { "$_" }
     return (($out | Out-String) -replace "`r", '').Trim()

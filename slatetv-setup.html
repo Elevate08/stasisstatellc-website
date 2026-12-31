@@ -92,8 +92,8 @@
         <h2 id="debugging">3. Turn on debugging on the TV</h2>
         <h3>Android TV</h3>
         <ol>
-          <li>Open <strong>Settings → Device Preferences → About</strong>. Select <strong>Build</strong> 7 times.</li>
-          <li>Go back to <strong>Device Preferences → Developer options</strong>.</li>
+          <li>Open <strong>Settings → System → About</strong> (older TVs: <strong>Settings → Device Preferences → About</strong>). Select <strong>Build</strong> 7 times.</li>
+          <li>Go back and open <strong>Developer options</strong>, next to About.</li>
           <li>Turn on <strong>USB debugging</strong>, and <strong>Network debugging</strong> if it is listed.</li>
           <li>Note the TV's IP address under <strong>Settings → Network &amp; Internet</strong>.</li>
         </ol>
@@ -101,7 +101,8 @@
         <ol>
           <li>Open <strong>Settings → Device Preferences → About</strong>. Select <strong>Build</strong> 7 times.</li>
           <li>Go back to <strong>Device Preferences → Developer options</strong>.</li>
-          <li>Turn on <strong>Network debugging</strong>. It shows the address, with port 5555.</li>
+          <li>Turn on <strong>Network debugging</strong>. It uses port 5555.</li>
+          <li>Note the SHIELD's IP address under <strong>Settings → Network &amp; Internet</strong>.</li>
         </ol>
         <h3 id="chromecast">Google TV and Chromecast</h3>
         <p>Home cannot be changed here. These steps are only for other ADB tasks.</p>
@@ -138,12 +139,12 @@
         <ol>
           <li>Open a terminal.</li>
           <li>Install with your package manager:
-            <pre><code>sudo apt install adb            # Debian, Ubuntu
-sudo dnf install android-tools  # Fedora
-sudo pacman -S android-tools    # Arch</code></pre></li>
+            Debian or Ubuntu: <pre><code>sudo apt install adb</code></pre>
+            Fedora: <pre><code>sudo dnf install android-tools</code></pre>
+            Arch: <pre><code>sudo pacman -S android-tools</code></pre></li>
           <li>Check it: <code>adb version</code></li>
         </ol>
-        <p>Pairing needs version 30 or later. If your package is older, use <a href="https://dl.google.com/android/repository/platform-tools-latest-linux.zip">Google's Linux download</a> and extract it into your Downloads folder.</p>
+        <p>If your version has no <code>adb pair</code> command and your TV needs pairing, use <a href="https://dl.google.com/android/repository/platform-tools-latest-linux.zip">Google's Linux download</a> and extract it into your Downloads folder.</p>
 
         <h2 id="script">5. Run the setup script</h2>
         <p>The script connects, checks that Slate TV is installed and starts, sets it as Home and checks the result. If the stock Android TV launcher still wins, it asks you to type <code>DISABLE</code> before turning it off, and prints how to undo it. If Slate TV still is not Home, it turns the launcher back on.</p>
@@ -177,10 +178,11 @@ powershell -ExecutionPolicy Bypass -File .\slatetv-setup.ps1</code></pre></li>
           <li>Check Slate TV is installed. It must print a line starting with <code>package:</code>. <pre><code>adb -s TV shell pm path com.stasisstate.slatetv</code></pre></li>
           <li>Check it starts. Look for <code>Status: ok</code>. <pre><code>adb -s TV shell am start -W -n com.stasisstate.slatetv/.ui.HomeActivity</code></pre></li>
           <li>Set it as Home: <pre><code>adb -s TV shell cmd package set-home-activity --user current com.stasisstate.slatetv/.ui.HomeActivity</code></pre></li>
-          <li>Press <strong>Home</strong> on the remote. <code>Success</code> from step 5 does not mean it worked.</li>
-          <li>Android TV and SHIELD only, if the old home screen still opens <em>and steps 3 and 4 passed</em>:
+          <li>Press <strong>Home</strong> on the remote. A <code>Success</code> reply to the command above does not mean it worked.</li>
+          <li>Android TV and SHIELD only, if the old home screen still opens. Do this only if the installed check printed <code>package:</code> and the start check printed <code>Status: ok</code>:
             <pre><code>adb -s TV shell pm disable-user --user current com.google.android.tvlauncher</code></pre>
-            To undo: <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher</code></pre></li>
+            Press <strong>Home</strong>. If Slate TV does not open, run this at once to turn the launcher back on:
+            <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher</code></pre></li>
         </ol>
 
         <h2 id="verify">6. Check it worked</h2>
@@ -201,8 +203,9 @@ powershell -ExecutionPolicy Bypass -File .\slatetv-setup.ps1</code></pre></li>
             On Windows:
             <pre><code>powershell -ExecutionPolicy Bypass -File .\slatetv-setup.ps1 -Restore</code></pre></li>
           <li>Or by hand:
-            <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher
-adb -s TV shell cmd package set-home-activity --user current com.google.android.tvlauncher/.MainActivity</code></pre></li>
+            <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher</code></pre>
+            Then:
+            <pre><code>adb -s TV shell cmd package set-home-activity --user current com.google.android.tvlauncher/.MainActivity</code></pre></li>
           <li>Press <strong>Home</strong>, then wait a minute before restarting the TV.</li>
         </ol>
 

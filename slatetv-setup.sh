@@ -67,6 +67,9 @@ if [ -z "$ADB" ]; then
 fi
 [ -z "$APK" ] || [ -f "$APK" ] || die "APK file not found: $APK"
 
+# Start the server first: its "daemon starting" notice would otherwise mix into replies.
+"$ADB" start-server >/dev/null 2>&1 </dev/null || die "adb could not start."
+
 # Every device command goes to one named device.
 tv() { "$ADB" -s "$SERIAL" shell "$1" </dev/null 2>&1 | tr -d '\r'; }
 
