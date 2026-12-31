@@ -55,20 +55,20 @@
         <div class="policy-meta">
           <span>Entity: <strong>Stasis State LLC</strong></span> &bull;
           <span>Effective Date: November 19, 2026</span> &bull;
-          <span>Last Updated: November 19, 2026</span>
+          <span>Last Updated: December 30, 2026</span>
         </div>
       </div>
 
       <div class="alert-box">
         <p>
-          This Privacy Policy applies to the <a href="slatetv.html" style="color: var(--accent-primary);"><strong>Slate TV</strong></a> Android TV launcher (<code>com.stasisstate.slatetv</code>) published by <strong>Stasis State LLC</strong> ("we", "us", or "our"). In short: Slate TV does not sell or share personal data, contains no ads or analytics, and collects nothing beyond Google Play order records for optional tips.
+          This Privacy Policy applies to the <a href="slatetv.html" style="color: var(--accent-primary);"><strong>Slate TV</strong></a> Android TV launcher (<code>com.stasisstate.slatetv</code>) published by <strong>Stasis State LLC</strong> ("we", "us", or "our"). In short: Slate TV does not sell personal data, contains no ads or analytics, and Stasis State LLC collects nothing beyond Google Play order records for optional tips. To sort Home into category rows, Slate TV asks Google Play for the category of some apps on your Home screen, which tells Google those apps' package names (section 2).
         </p>
       </div>
 
       <div class="policy-body">
         <h2>1. Data We Collect</h2>
         <p>
-          Nothing except the Google Play order information for optional tips described in section 5. Slate TV has no user accounts, no analytics, no advertising SDKs, and no crash-reporting SDKs, and it does not transmit data to any server operated by Stasis State LLC.
+          Nothing except the Google Play order information for optional tips described in section 5. Slate TV has no user accounts, no analytics, no advertising SDKs, and no crash-reporting SDKs, and it does not transmit data to any server operated by Stasis State LLC. The app category lookup in section 2 goes to Google Play, not to us.
         </p>
 
         <h2>2. Installed Applications &amp; Package Visibility</h2>
@@ -76,17 +76,20 @@
           Because Slate TV functions as an Android TV home screen launcher, it queries Android's <code>PackageManager</code> to list, pin, reorder, hide, and launch your installed TV apps and (if you opt in) sideloaded apps.
         </p>
         <p>
-          Your installed-app inventory is processed strictly on your device and is never transmitted off your device, shared with third parties, or used for advertising or profiling. Slate TV does not use an Accessibility Service.
+          Your installed-app list is processed on your device and is never used for advertising or profiling. Slate TV does not use an Accessibility Service.
+        </p>
+        <p>
+          <strong>App category lookup.</strong> Home groups your apps into category rows. Many common TV apps are recognized from a list built into Slate TV. For any other app shown on your Home screen, Slate TV requests that app's public Google Play Store page (<code>play.google.com</code>) over HTTPS to read its category. The request contains the app's package name and, like any web request, your IP address and basic connection details; Slate TV adds no account, cookie, or device identifier. The answer is saved on your TV, so a category found once is not requested again, and an app that could not be classified is retried only occasionally. Apps that are not on your Home screen are not looked up, and neither are apps whose category you have set yourself. Google handles these requests under the <a href="https://policies.google.com/privacy" style="color: var(--accent-primary);">Google Privacy Policy</a>.
         </p>
 
         <h2>3. Data Stored on Your Device</h2>
         <p>
-          Your launcher preferences, pinned and hidden app dock layout, selected background source, encrypted connector credentials (Android Keystore), pinned TLS certificates, and bounded local photo cache are stored solely on your device. They are excluded from Android cloud backup and device-to-device transfer. Clearing app data or uninstalling Slate TV removes all local data.
+          Your launcher preferences, pinned and hidden apps, your category choices and saved app categories, selected background source, encrypted connector credentials (Android Keystore), pinned TLS certificates, and bounded local photo cache are stored solely on your device. They are excluded from Android cloud backup and device-to-device transfer. Clearing app data or uninstalling Slate TV removes all local data.
         </p>
 
-        <h2>4. Optional Connectors, TV Listings &amp; JSON Extensions</h2>
+        <h2>4. Optional Connectors &amp; TV Listings</h2>
         <p>
-          Slate TV supports local photo folders, on-device Android TV Live Channels listings (when you grant <code>READ_TV_LISTINGS</code>), and optional user-configured servers or zero-code HTTP/JSON feeds (such as personal photo servers or live TV program guides). Any credentials, local network discovery requests, or media traffic for those sources stay strictly between your device and the sources you choose. Stasis State LLC does not receive, inspect, or store this traffic.
+          Slate TV supports local photo folders, on-device Android TV Live Channels listings (when you grant <code>READ_TV_LISTINGS</code>), and optional user-configured servers (such as personal photo servers or Home Assistant). Any credentials, local network discovery requests, or media traffic for those sources stay strictly between your device and the sources you choose. Stasis State LLC does not receive, inspect, or store this traffic.
         </p>
 
         <h2>5. Optional Tips</h2>
@@ -96,11 +99,11 @@
 
         <h2>6. Permissions</h2>
         <p>
-          Network permissions (<code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>) are used only to load photos, program guide data, or shelf artwork from user-configured connectors and HTTP/JSON extensions, to run optional local-network discovery or temporary phone QR pairing on your LAN, and to connect to Google Play Billing when you open Settings. Package visibility (<code>QUERY_ALL_PACKAGES</code>) is used solely on-device to discover, organize, pin, hide, and launch installed apps as an Android TV home screen launcher. Optional TV listings access (<code>READ_TV_LISTINGS</code>) is used strictly on-device to display Android TV Live Channels program guides when you grant it.
+          Network permissions (<code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>) are used only to load photos, program guide data, or shelf artwork from the sources you choose, to run optional local-network discovery or temporary phone QR pairing on your LAN, to look up app categories on Google Play (section 2), and to connect to Google Play Billing when you open Settings. Package visibility (<code>QUERY_ALL_PACKAGES</code>) is used to discover, organize, pin, hide, and launch installed apps as an Android TV home screen launcher; the only installed-app data that leaves the device is the category lookup in section 2. Optional TV listings access (<code>READ_TV_LISTINGS</code>) is used strictly on-device to display Android TV Live Channels program guides when you grant it.
         </p>
 
         <h2>7. Children</h2>
-        <p>Slate TV is not directed to children under 13 and collects no personal information from anyone.</p>
+        <p>Slate TV is not directed to children under 13 and does not knowingly collect personal information from children.</p>
 
         <h2>8. Changes to This Policy</h2>
         <p>We will post any updates on this page and revise the "Last Updated" date.</p>
