@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Slate TV as your Home screen — Stasis State LLC</title>
+  <meta name="description" content="Make Slate TV the Home screen on Android TV and NVIDIA SHIELD with ADB from Windows, macOS or Linux, and undo it. Includes what does not work on Google TV." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Set Slate TV as your Home screen" />
+  <meta property="og:url" content="https://stasisstate.com/slatetv-setup.html" />
+  <meta name="color-scheme" content="light dark" />
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <style>
+    .policy-body pre{font:13.5px/1.6 var(--font-mono);background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px 16px;margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+    .policy-body code{font-family:var(--font-mono);font-size:.9em;overflow-wrap:anywhere}
+    .policy-body pre code{font-size:inherit}
+    .downloads{display:flex;flex-wrap:wrap;gap:10px}
+    .policy-body li{min-width:0}
+  </style>
+  <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E2A33" media="(prefers-color-scheme: dark)" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link" aria-label="Stasis State LLC Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Stasis State LLC</span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="slatetv-privacy.html">Privacy</a></li>
+          <li><a href="data-deletion.html#slatetv">Data Controls</a></li>
+          <li><a href="index.html#contact" class="btn btn-outline btn-sm">Support</a></li>
+        </ul>
+      </nav>
+      <label class="theme-control" hidden>
+        Theme
+        <select id="theme-select" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="policy-container">
+      <header class="policy-header">
+        <div class="sub-title">Slate TV · Setup</div>
+        <h1>Set Slate TV as your Home screen</h1>
+        <div class="policy-meta">Updated December 30, 2026</div>
+      </header>
+
+      <div class="policy-body">
+        <p>You need the TV, its remote, and (from step 3) a computer on the same network.</p>
+
+        <h2 id="support">Will it work on your TV?</h2>
+        <ul>
+          <li><strong>Android TV</strong> (the home screen with rows of apps, called Android TV Home): <strong>yes, by turning off the stock launcher.</strong> Setting the Home app alone was not enough. Tested on Google's Android TV emulator (Android 16), not on a physical TV.</li>
+          <li><strong>NVIDIA SHIELD:</strong> <strong>expected to work the same way.</strong> SHIELD uses the same Android TV Home launcher. We have not run these scripts on a SHIELD.</li>
+          <li><strong>Google TV</strong> (Chromecast with Google TV, Google TV Streamer, TVs with Google TV): <strong>no.</strong> <a href="#google-tv">Why</a>. You can still open Slate TV from the apps list.</li>
+          <li><strong>Other Android TV boxes and projectors</strong> with the maker's own home screen: <strong>untested.</strong> Try step 2. The script leaves those launchers on.</li>
+          <li><strong>Fire TV:</strong> not supported. It has no Google Play, and models running Vega OS cannot run Android apps.</li>
+          <li><strong>Samsung, LG, Roku, Apple TV:</strong> no. Slate TV is an Android TV app.</li>
+        </ul>
+
+        <h2 id="install">1. Install Slate TV</h2>
+        <p>Install it on the TV from Google Play. Slate TV is in testing, so it may only show for accounts that are testers.</p>
+
+        <h2 id="in-app">2. Try the setting in Slate TV first</h2>
+        <ol>
+          <li>Open Slate TV.</li>
+          <li>Go to <strong>Settings → APPS &amp; SYSTEM → Default Home Launcher</strong>.</li>
+          <li>Select <strong>Set Slate TV as Default Home</strong>, pick Slate TV, then press <strong>Home</strong> on the remote.</li>
+        </ol>
+        <p>If Slate TV opens, you are done. If the old home screen opens, continue.</p>
+
+        <h2 id="debugging">3. Turn on debugging on the TV</h2>
+        <h3>Android TV</h3>
+        <ol>
+          <li>Open <strong>Settings → Device Preferences → About</strong>. Select <strong>Build</strong> 7 times.</li>
+          <li>Go back to <strong>Device Preferences → Developer options</strong>.</li>
+          <li>Turn on <strong>USB debugging</strong>, and <strong>Network debugging</strong> if it is listed.</li>
+          <li>Note the TV's IP address under <strong>Settings → Network &amp; Internet</strong>.</li>
+        </ol>
+        <h3>NVIDIA SHIELD</h3>
+        <ol>
+          <li>Open <strong>Settings → Device Preferences → About</strong>. Select <strong>Build</strong> 7 times.</li>
+          <li>Go back to <strong>Device Preferences → Developer options</strong>.</li>
+          <li>Turn on <strong>Network debugging</strong>. It shows the address, with port 5555.</li>
+        </ol>
+        <h3 id="chromecast">Google TV and Chromecast</h3>
+        <p>Home cannot be changed here. These steps are only for other ADB tasks.</p>
+        <ol>
+          <li>Open <strong>Settings → System → About</strong>. Select <strong>Android TV OS build</strong> 7 times.</li>
+          <li>Go to <strong>Settings → System → Developer options</strong> and turn on <strong>USB debugging</strong>.</li>
+          <li>Turn on <strong>Wireless debugging</strong> and open it. It turns off again when the TV restarts.</li>
+        </ol>
+        <h3>Which kind of debugging do I have?</h3>
+        <ul>
+          <li><strong>Network debugging</strong> (SHIELD, many Android TVs): connect to <code>TV_IP:5555</code>. No pairing.</li>
+          <li><strong>Wireless debugging</strong> (newer TVs; Google lists Android 13 or later for TVs): first select <strong>Pair device with pairing code</strong>. It shows an IP, a port and a 6-digit code. After pairing, connect to the <em>different</em> port on the main Wireless debugging screen. Both ports change.</li>
+          <li>Only <strong>USB debugging</strong>: try <code>TV_IP:5555</code>. If the connection is refused, we don't have a tested way to connect to your TV.</li>
+        </ul>
+
+        <h2 id="adb">4. Get adb on your computer</h2>
+        <p><code>adb</code> is part of Google's <a href="https://developer.android.com/tools/releases/platform-tools">SDK Platform-Tools</a>.</p>
+        <h3>Windows</h3>
+        <ol>
+          <li>Open <strong>PowerShell</strong>.</li>
+          <li>Run this, then close and reopen PowerShell:
+            <pre><code>winget install --id Google.PlatformTools -e</code></pre></li>
+          <li>Check it: <code>adb version</code></li>
+        </ol>
+        <p>Without winget, download <a href="https://dl.google.com/android/repository/platform-tools-latest-windows.zip">Platform-Tools for Windows</a> and extract the <code>platform-tools</code> folder into your Downloads folder.</p>
+        <h3>macOS</h3>
+        <ol>
+          <li>Open <strong>Terminal</strong>.</li>
+          <li>With <a href="https://brew.sh">Homebrew</a>: <pre><code>brew install --cask android-platform-tools</code></pre></li>
+          <li>Check it: <code>adb version</code></li>
+        </ol>
+        <p>Without Homebrew, download <a href="https://dl.google.com/android/repository/platform-tools-latest-darwin.zip">Platform-Tools for macOS</a> and extract it into your Downloads folder.</p>
+        <h3>Linux</h3>
+        <ol>
+          <li>Open a terminal.</li>
+          <li>Install with your package manager:
+            <pre><code>sudo apt install adb            # Debian, Ubuntu
+sudo dnf install android-tools  # Fedora
+sudo pacman -S android-tools    # Arch</code></pre></li>
+          <li>Check it: <code>adb version</code></li>
+        </ol>
+        <p>Pairing needs version 30 or later. If your package is older, use <a href="https://dl.google.com/android/repository/platform-tools-latest-linux.zip">Google's Linux download</a> and extract it into your Downloads folder.</p>
+
+        <h2 id="script">5. Run the setup script</h2>
+        <p>The script connects, checks that Slate TV is installed and starts, sets it as Home and checks the result. If the stock Android TV launcher still wins, it asks you to type <code>DISABLE</code> before turning it off, and prints how to undo it. If Slate TV still is not Home, it turns the launcher back on.</p>
+        <p class="downloads">
+          <a href="slatetv-setup.sh" download class="btn btn-primary btn-sm">Download for macOS / Linux</a>
+          <a href="slatetv-setup.ps1" download class="btn btn-outline btn-sm">Download for Windows</a>
+        </p>
+        <h3>macOS and Linux</h3>
+        <ol>
+          <li>Download <code>slatetv-setup.sh</code> into your Downloads folder.</li>
+          <li>In a terminal, run:
+            <pre><code>cd ~/Downloads
+bash slatetv-setup.sh</code></pre></li>
+          <li>Answer the questions. Accept <strong>Allow debugging?</strong> on the TV.</li>
+        </ol>
+        <h3>Windows</h3>
+        <ol>
+          <li>Download <code>slatetv-setup.ps1</code> into your Downloads folder.</li>
+          <li>In PowerShell, run:
+            <pre><code>cd $HOME\Downloads
+powershell -ExecutionPolicy Bypass -File .\slatetv-setup.ps1</code></pre></li>
+          <li>Answer the questions. Accept <strong>Allow debugging?</strong> on the TV.</li>
+        </ol>
+        <p>What we tested: the macOS/Linux script on Linux, and the Windows script in PowerShell 7 on Linux, both against an Android TV emulator. <strong>Not tested:</strong> a real Windows or macOS computer, Windows PowerShell 5.1, wireless pairing, or a physical TV.</p>
+
+        <h2 id="by-hand">Or do it by hand</h2>
+        <p>Replace <code>TV</code> with the address you connect to, such as <code>192.168.1.50:5555</code>.</p>
+        <ol>
+          <li>Wireless debugging only, first time: <pre><code>adb pair TV_IP:PAIRING_PORT</code></pre></li>
+          <li>Connect, and accept the prompt on the TV: <pre><code>adb connect TV</code></pre></li>
+          <li>Check Slate TV is installed. It must print a line starting with <code>package:</code>. <pre><code>adb -s TV shell pm path com.stasisstate.slatetv</code></pre></li>
+          <li>Check it starts. Look for <code>Status: ok</code>. <pre><code>adb -s TV shell am start -W -n com.stasisstate.slatetv/.ui.HomeActivity</code></pre></li>
+          <li>Set it as Home: <pre><code>adb -s TV shell cmd package set-home-activity --user current com.stasisstate.slatetv/.ui.HomeActivity</code></pre></li>
+          <li>Press <strong>Home</strong> on the remote. <code>Success</code> from step 5 does not mean it worked.</li>
+          <li>Android TV and SHIELD only, if the old home screen still opens <em>and steps 3 and 4 passed</em>:
+            <pre><code>adb -s TV shell pm disable-user --user current com.google.android.tvlauncher</code></pre>
+            To undo: <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher</code></pre></li>
+        </ol>
+
+        <h2 id="verify">6. Check it worked</h2>
+        <ol>
+          <li>Press <strong>Home</strong>. Slate TV should open.</li>
+          <li>Wait a minute, restart the TV, and press <strong>Home</strong> again. Restarting right after a change can lose it.</li>
+          <li>To ask the TV which app is Home (with the script: add <code>--status</code>, or <code>-Status</code> on Windows):
+            <pre><code>adb -s TV shell cmd package resolve-activity --brief --user current --query-flags 65536 -a android.intent.action.MAIN -c android.intent.category.HOME</code></pre></li>
+          <li>Turn debugging off again in Developer options.</li>
+        </ol>
+        <p>A TV system update may turn the stock launcher back on. If so, run the setup again.</p>
+
+        <h2 id="undo">Undo</h2>
+        <p><strong>Do this before uninstalling Slate TV</strong> if you turned off the stock launcher.</p>
+        <ol>
+          <li>Turn debugging back on and run:
+            <pre><code>bash slatetv-setup.sh --restore</code></pre>
+            On Windows:
+            <pre><code>powershell -ExecutionPolicy Bypass -File .\slatetv-setup.ps1 -Restore</code></pre></li>
+          <li>Or by hand:
+            <pre><code>adb -s TV shell pm enable --user current com.google.android.tvlauncher
+adb -s TV shell cmd package set-home-activity --user current com.google.android.tvlauncher/.MainActivity</code></pre></li>
+          <li>Press <strong>Home</strong>, then wait a minute before restarting the TV.</li>
+        </ol>
+
+        <h2 id="google-tv">Why not Google TV?</h2>
+        <p>On a Chromecast HD running Android 14, Google TV ignored the Home setting. Turning off its launcher (<code>com.google.android.apps.tv.launcherx</code>) made Home open Google's setup-recovery screen, not Slate TV. We expect other Google TV devices to behave the same, but have not tested them.</p>
+        <div class="alert-box">
+          <p><strong>Do not turn off <code>com.google.android.tungsten.setupwraith</code>.</strong> Some guides online tell you to. Doing it took a Chromecast HD offline. If you turned off either package, the script's <code>--restore</code> turns it back on, or run <code>adb -s TV shell pm enable --user current PACKAGE</code>.</p>
+        </div>
+
+        <h2 id="help">If something fails</h2>
+        <ul>
+          <li><strong>Unauthorized:</strong> accept the prompt on the TV. No prompt? Turn debugging off and on.</li>
+          <li><strong>Cannot connect:</strong> check the TV and computer are on the same network (no guest network or VPN), and check the port.</li>
+          <li><strong>Pairing fails:</strong> the code and port expire. Open the pairing screen again.</li>
+          <li><strong>Still stuck:</strong> email <a href="mailto:support@stasisstate.com?subject=Slate%20TV%20setup">support@stasisstate.com</a> with your TV model and Android version.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 Stasis State LLC. All rights reserved.</div>
+        <div>
+          <a href="index.html" style="color: var(--text-muted); text-decoration: none; margin-right: 1.5rem;">Home</a>
+          <a href="products.html" style="color: var(--text-muted); text-decoration: none; margin-right: 1.5rem;">Products</a>
+          <a href="slatetv-privacy.html" style="color: var(--text-muted); text-decoration: none; margin-right: 1.5rem;">Privacy Policy</a>
+          <a href="terms.html" style="color: var(--text-muted); text-decoration: none;">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
